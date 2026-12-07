@@ -1,0 +1,29 @@
+// Sass-only settings: values CSS variables can't express (media queries) and the
+// spec's type scale as data. This file outputs no CSS, so any partial can
+// `@use 'settings' as *;` safely.
+
+// ---------- Breakpoints ----------
+$bp-md: 768px;   // tablet and up
+$bp-lg: 1024px;  // desktop and up
+
+// ---------- Type scale (saffron_kiln_design_system.md) ----------
+// name: (font role, size, line-height, weight, letter-spacing)
+// Sizes in rem (16px base) so user font-size settings apply.
+$type-scale: (
+  display-lg:  (display, 3rem,      3.375rem, 600, -0.5px),
+  headline-lg: (display, 2.125rem,  2.5rem,   600, -0.25px),
+  headline-md: (display, 1.5rem,    1.875rem, 600, 0),
+  title-lg:    (body,    1.125rem,  1.625rem, 600, 0),
+  title-md:    (body,    1rem,      1.5rem,   600, 0),
+  body-lg:     (body,    1rem,      1.5rem,   400, 0),
+  body-md:     (body,    0.875rem,  1.3125rem, 400, 0),
+  label-lg:    (body,    0.875rem,  1.25rem,  600, 0.1px),
+  label-sm:    (body,    0.75rem,   1rem,     500, 0.2px),
+  mono-md:     (mono,    0.875rem,  1.25rem,  600, 0),
+);
+
+// Mobile overrides from the spec (below $bp-md): name: (size, line-height, letter-spacing)
+$type-scale-mobile: (
+  display-lg:  (2rem,     2.375rem, -0.25px),
+  headline-lg: (1.625rem, 2rem,     0),
+);

@@ -1,0 +1,95 @@
+<p class="eyebrow">Foundations</p>
+<h1>Colors</h1>
+<p class="lead">
+  Kiln-fired terracotta, olive moss and warm linen. Components read only the
+  <code>--color-*</code> role tokens; switch the theme at the top right to see both modes.
+</p>
+
+<!-- Surfaces -->
+<section class="section">
+  <h2>Surfaces</h2>
+  <p>Depth comes from tonal layering, not heavy shadows.</p>
+  <div class="swatch-grid mt-6">
+    @for (token of surfaces; track token.name) {
+      <figure class="swatch">
+        <div class="swatch-chip" [style.background-color]="token.value"></div>
+        <figcaption>
+          <code class="swatch-name">{{ token.name }}</code>
+          <span class="swatch-use">{{ token.use }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>
+
+<!-- Text & lines -->
+<section class="section">
+  <h2>Text, borders, focus</h2>
+  <div class="swatch-grid mt-6">
+    @for (token of inks; track token.name) {
+      <figure class="swatch">
+        <div class="swatch-chip swatch-ink">
+          <span class="swatch-ink-sample" [style.color]="token.value" [style.border-color]="token.value">
+            Aa ดินเผา
+          </span>
+        </div>
+        <figcaption>
+          <code class="swatch-name">{{ token.name }}</code>
+          <span class="swatch-use">{{ token.use }}</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>
+
+<!-- Brand & status -->
+<section class="section">
+  <h2>Brand &amp; status</h2>
+  <p>
+    Each color has a solid fill with its own text color, a hover step and a soft tint.
+    All pairs pass WCAG contrast in both themes (<code>npm run check:contrast</code>).
+  </p>
+  <div class="status-list mt-6">
+    @for (color of statuses; track color.name) {
+      <div class="status-row">
+        <div class="status-label">
+          <strong>{{ color.name }}</strong>
+          <span class="swatch-use">{{ color.note }}</span>
+        </div>
+        <div class="status-chip" [style.background-color]="color.solid" [style.color]="color.on">
+          <span>ใส่ตะกร้า</span>
+          <code>{{ color.name }}</code>
+        </div>
+        <div class="status-chip" [style.background-color]="color.hover" [style.color]="color.on">
+          <span>Hover</span>
+          <code>{{ color.name }}-hover</code>
+        </div>
+        <div class="status-chip" [style.background-color]="color.soft" [style.color]="color.onSoft">
+          <span>Soft</span>
+          <code>{{ color.name }}-soft</code>
+        </div>
+        <div class="status-chip status-text" [style.color]="color.solid">
+          <span>As text</span>
+          <code>on surface</code>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Layer 1 -->
+<section class="section">
+  <h2>Spec palette (reference)</h2>
+  <p>
+    Layer 1, copied 1:1 from the design system. Components never read
+    <code>--kiln-*</code> directly; it feeds the role tokens above.
+  </p>
+  <div class="palette-grid mt-6">
+    @for (token of kilnPalette; track token.name) {
+      <div class="palette-item">
+        <div class="palette-chip" [style.background-color]="token.value"></div>
+        <code class="swatch-name">{{ token.name }}</code>
+      </div>
+    }
+  </div>
+</section>

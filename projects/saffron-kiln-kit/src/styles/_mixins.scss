@@ -1,0 +1,40 @@
+// Shared mixins. Outputs no CSS on its own.
+//   @use 'mixins' as *;
+//   .card-title { @include text-style(title-lg); }
+
+@use 'settings' as *;
+
+/// Applies one style from the spec type scale (font, size, line-height, weight, tracking).
+/// Mobile sizes switch automatically: the tokens change below $bp-md.
+@mixin text-style($name) {
+  font-family: var(--type-#{$name}-family);
+  font-size: var(--type-#{$name}-size);
+  line-height: var(--type-#{$name}-line);
+  font-weight: var(--type-#{$name}-weight);
+  letter-spacing: var(--type-#{$name}-tracking);
+}
+
+/// Styles from a breakpoint up: @include media-up($bp-md) { ... }
+@mixin media-up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+/// Styles below a breakpoint: @include media-down($bp-md) { ... }
+@mixin media-down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+/// The kit's keyboard focus ring. Use inside :focus-visible.
+@mixin focus-ring {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/// Prices, SKUs, stock counts: mono with aligned digits.
+@mixin tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,143 @@
+@use 'styles/settings' as *;
+@use 'styles/mixins' as *;
+
+.token-name {
+  @include text-style(label-lg);
+  font-family: var(--font-mono);
+  color: var(--color-text);
+}
+
+.token-meta {
+  @include text-style(body-md);
+  color: var(--color-text-muted);
+}
+
+// ---------- Spacing ----------
+.space-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.space-row {
+  display: grid;
+  grid-template-columns: 110px 48px 56px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.space-bar {
+  height: var(--space-4);
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+// ---------- Tiles ----------
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-6);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.radius-box {
+  height: 96px;
+  background: var(--color-primary-soft);
+  border: var(--focus-width) solid var(--color-primary);
+}
+
+// ---------- Elevation ----------
+.depth-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  border-radius: var(--radius-lg);
+  @include text-style(label-sm);
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.depth-tonal {
+  background: var(--color-surface-tonal);
+}
+
+.depth-outline {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.depth-shadow {
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.depth-shadow-lg {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+// ---------- Motion ----------
+.motion-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.motion-row {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface-tonal);
+  border-radius: var(--radius-md);
+  cursor: default;
+
+  @include media-up($bp-md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.motion-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.motion-track {
+  position: relative;
+  height: var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+}
+
+.motion-dot {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-1);
+  width: var(--space-4);
+  height: var(--space-4);
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+.motion-row:hover .motion-dot,
+.motion-row:focus-visible .motion-dot {
+  left: calc(100% - var(--space-5));
+}
+
+// ---------- Grid demo ----------
+.grid-cell {
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-primary-soft);
+  color: var(--color-on-primary-soft);
+  border-radius: var(--radius-sm);
+  @include text-style(label-sm);
+  font-family: var(--font-mono);
+  text-align: center;
+}

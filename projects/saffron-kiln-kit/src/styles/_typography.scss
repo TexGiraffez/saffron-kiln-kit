@@ -1,0 +1,73 @@
+// Named text classes: each says what the text IS, not how it looks.
+// (No text-sm / font-bold style utilities, per the kit rules.)
+//
+//   <p class="eyebrow">คอลเลกชันใหม่</p>
+//   <h1 class="display">Kiln-fired, hand-thrown</h1>
+//   <p class="lead">Stoneware from our Chiang Mai studio.</p>
+//   <span class="price">฿1,290</span> <s class="price-was">฿1,590</s>
+//   <span class="sku">SK-CER-0142</span>
+
+@use 'mixins' as *;
+
+// Hero headline, whatever the heading level.
+.display {
+  @include text-style(display-lg);
+}
+
+// Intro paragraph under a headline.
+.lead {
+  font-family: var(--font-body);
+  font-size: var(--type-title-lg-size);
+  line-height: var(--type-title-lg-line);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+// Small label above a heading: collection name, category.
+.eyebrow {
+  display: block;
+  @include text-style(label-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+// Prices: always mono, tabular, never wrapping. Use with ฿.
+.price {
+  @include text-style(mono-md);
+  @include tabular;
+  color: var(--color-text);
+  white-space: nowrap;
+
+  &.sm {
+    font-size: var(--type-label-sm-size);
+    line-height: var(--type-label-sm-line);
+  }
+
+  &.lg {
+    font-size: var(--type-title-lg-size);
+    line-height: var(--type-title-lg-line);
+  }
+}
+
+// Original price next to a sale price.
+.price-was {
+  font-family: var(--font-mono);
+  font-size: var(--type-body-md-size);
+  font-weight: 500;
+  @include tabular;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+// SKU codes and inventory counts.
+.sku {
+  font-family: var(--font-mono);
+  font-size: var(--type-label-sm-size);
+  line-height: var(--type-label-sm-line);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  @include tabular;
+  color: var(--color-text-muted);
+}

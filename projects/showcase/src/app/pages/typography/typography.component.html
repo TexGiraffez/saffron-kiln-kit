@@ -1,0 +1,65 @@
+<p class="eyebrow">Foundations</p>
+<h1>Typography</h1>
+<p class="lead">
+  Editorial serif for titles, a humanist sans for everything you read and tap,
+  and mono for numbers that must line up. Thai falls back to Noto Serif Thai / Noto Sans Thai.
+</p>
+
+<!-- Families -->
+<section class="section">
+  <h2>Families</h2>
+  <div class="font-grid mt-6">
+    @for (font of fonts; track font.role) {
+      <div class="font-card">
+        <p [class]="font.cls">Aa กข 12</p>
+        <strong>{{ font.family }}</strong>
+        <code class="specimen-meta">{{ font.role }}</code>
+        <span class="specimen-meta">{{ font.use }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Scale -->
+<section class="section">
+  <h2>Type scale</h2>
+  <p>Use with <code>&#64;include text-style(name)</code> in SCSS. Headings <code>h1–h6</code> map onto the scale.</p>
+  <div class="specimen-list mt-6">
+    @for (s of styles; track s.name) {
+      <div class="specimen">
+        <div class="specimen-info">
+          <code class="specimen-name">{{ s.name }}</code>
+          <span class="specimen-meta">{{ s.font }}</span>
+          <span class="specimen-meta">{{ s.spec }}</span>
+        </div>
+        <p [class]="s.cls">{{ s.sample }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Named classes -->
+<section class="section">
+  <h2>Text classes</h2>
+  <p>Named for what the text is. There are no size or weight utilities.</p>
+
+  <div class="text-demo mt-6">
+    <span class="eyebrow">คอลเลกชันใหม่ · New collection</span>
+    <p class="display mt-2">Kiln &amp; Linen</p>
+    <p class="lead">Speckled stoneware and sun-bleached linen from our Chiang Mai studio.</p>
+    <div class="flex items-center gap-3 mt-4">
+      <span class="price lg">฿1,290</span>
+      <s class="price-was">฿1,590</s>
+      <span class="sku ml-auto">SK-CER-0142</span>
+    </div>
+  </div>
+
+  <div class="class-table mt-6">
+    <code>.eyebrow</code><span>Small uppercase label above a heading</span>
+    <code>.display</code><span>Hero headline at any heading level</span>
+    <code>.lead</code><span>Intro paragraph under a headline</span>
+    <code>.price</code><span>Mono, tabular, no wrap. Sizes: <code>sm</code>, <code>lg</code></span>
+    <code>.price-was</code><span>Original price, struck through</span>
+    <code>.sku</code><span>SKU codes, inventory counts</span>
+  </div>
+</section>

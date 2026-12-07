@@ -6,6 +6,19 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Apply the saved theme before Angular starts (no light flash in dark mode). -->
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.classList.add(t);
+    } catch {}
+  </script>
+
+  <!-- Saffron Kiln fonts (the kit sets the font stacks; the app loads the files). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600&family=Source+Code+Pro:wght@500;600&display=swap">
 </head>
 <body>
   <app-root></app-root>

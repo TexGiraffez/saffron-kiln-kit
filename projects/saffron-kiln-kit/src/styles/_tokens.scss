@@ -1,0 +1,342 @@
+// Saffron Kiln design tokens. Every color, space, radius, font and motion value
+// in the kit comes from here.
+//
+// Theme = one class on <html>. Only this file knows about themes.
+//   <html>               -> follows the OS setting (prefers-color-scheme)
+//   <html class="light"> -> always light
+//   <html class="dark">  -> always dark
+//
+// Two layers:
+//   1. --kiln-*   the spec palette, copied 1:1 from saffron_kiln_design_system.md.
+//                 Reference only: components NEVER read these.
+//   2. --color-*  role tokens that components read. Mapped onto layer 1,
+//                 plus kit-only values (success, warning, hovers, soft tints).
+//
+// Adding a color? Add it to BOTH mixins below, then run `npm run check:contrast`.
+
+@use 'sass:list';
+@use 'settings' as *;
+
+// ---------- Layer 1: spec palette ----------
+$kiln-light: (
+  primary: #6c2d00,
+  on-primary: #ffffff,
+  primary-container: #903f00,
+  on-primary-container: #ffbf9d,
+  secondary: #456818,
+  on-secondary: #ffffff,
+  secondary-container: #c2ed8d,
+  on-secondary-container: #496c1c,
+  tertiary: #00407c,
+  on-tertiary: #ffffff,
+  tertiary-container: #0457a5,
+  on-tertiary-container: #b3cfff,
+  error: #ba1a1a,
+  on-error: #ffffff,
+  error-container: #ffdad6,
+  on-error-container: #93000a,
+  background: #fff8f5,
+  on-background: #1f1b17,
+  surface: #fff8f5,
+  surface-dim: #e2d8d2,
+  surface-bright: #fff8f5,
+  surface-container-lowest: #ffffff,
+  surface-container-low: #fcf2eb,
+  surface-container: #f6ece6,
+  surface-container-high: #f0e6e0,
+  surface-container-highest: #eae1da,
+  on-surface: #1f1b17,
+  surface-variant: #f9ddd0,
+  on-surface-variant: #554339,
+  outline: #887368,
+  outline-variant: #dcc1b4,
+  inverse-surface: #342f2b,
+  inverse-on-surface: #f9efe8,
+  inverse-primary: #ffb68e,
+  shadow: #000000,
+  scrim: #000000,
+);
+
+$kiln-dark: (
+  primary: #ffb68e,
+  on-primary: #542200,
+  primary-container: #903f00,
+  on-primary-container: #ffbf9d,
+  secondary: #aad377,
+  on-secondary: #1f3700,
+  secondary-container: #315200,
+  on-secondary-container: #9cc56a,
+  tertiary: #a7c8ff,
+  on-tertiary: #003061,
+  tertiary-container: #0457a5,
+  on-tertiary-container: #b3cfff,
+  error: #ffb4ab,
+  on-error: #690005,
+  error-container: #93000a,
+  on-error-container: #ffdad6,
+  background: #17130f,
+  on-background: #eae1da,
+  surface: #17130f,
+  surface-dim: #17130f,
+  surface-bright: #3e3834,
+  surface-container-lowest: #110d0a,
+  surface-container-low: #1f1b17,
+  surface-container: #231f1b,
+  surface-container-high: #2e2925,
+  surface-container-highest: #393430,
+  on-surface: #eae1da,
+  surface-variant: #554339,
+  on-surface-variant: #dcc1b4,
+  outline: #a38c80,
+  outline-variant: #554339,
+  inverse-surface: #eae1da,
+  inverse-on-surface: #342f2b,
+  inverse-primary: #9a4608,
+  shadow: #000000,
+  scrim: #000000,
+);
+
+@mixin kiln-palette($palette) {
+  @each $name, $value in $palette {
+    --kiln-#{$name}: #{$value};
+  }
+}
+
+// ---------- Light colors ----------
+@mixin light-colors {
+  color-scheme: light;
+  @include kiln-palette($kiln-light);
+
+  // Roles
+  --color-bg: var(--kiln-surface);
+  --color-surface: var(--kiln-surface-container-lowest);
+  --color-surface-tonal: var(--kiln-surface-container-low);   // product cards, tinted panels
+  --color-surface-hover: var(--kiln-surface-container-high);
+  --color-surface-inverse: var(--kiln-inverse-surface);
+  --color-text: var(--kiln-on-surface);
+  --color-text-muted: var(--kiln-on-surface-variant);
+  --color-text-inverse: var(--kiln-on-primary);               // generic; prefer --color-on-{name}
+  --color-text-on-inverse: var(--kiln-inverse-on-surface);
+  --color-border: var(--kiln-outline-variant);                // dividers, card edges
+  --color-border-strong: var(--kiln-outline);                 // input edges (3:1)
+  --color-focus: var(--kiln-primary-container);
+  --color-scrim: rgb(0 0 0 / 0.4);
+  --shadow: 0 1px 2px rgb(31 27 23 / 0.06), 0 2px 8px rgb(31 27 23 / 0.05);
+  --shadow-lg: 0 4px 12px rgb(31 27 23 / 0.08), 0 16px 40px rgb(31 27 23 / 0.10);
+
+  // Primary: Saffron Kiln
+  --color-primary: var(--kiln-primary-container);             // #903F00, the brand color
+  --color-primary-hover: var(--kiln-primary);                 // #6C2D00
+  --color-on-primary: var(--kiln-on-primary);
+  --color-primary-soft: var(--kiln-surface-variant);
+  --color-on-primary-soft: var(--kiln-primary);
+
+  // Secondary: Olive Moss
+  --color-secondary: var(--kiln-secondary);
+  --color-secondary-hover: #34500f;                           // kit: darker step
+  --color-on-secondary: var(--kiln-on-secondary);
+  --color-secondary-soft: var(--kiln-secondary-container);
+  --color-on-secondary-soft: var(--kiln-on-secondary-container);
+
+  // Success (kit, not in spec): leaf green, kept apart from olive
+  --color-success: #1e6b3a;
+  --color-success-hover: #155229;
+  --color-on-success: #ffffff;
+  --color-success-soft: #d3f0da;
+  --color-on-success-soft: #0f5128;
+
+  // Warning (kit, not in spec): deep amber, dark enough to work as text
+  --color-warning: #845a00;
+  --color-warning-hover: #654400;
+  --color-on-warning: #ffffff;
+  --color-warning-soft: #ffe2ad;
+  --color-on-warning-soft: #5c3d00;
+
+  // Danger: spec error
+  --color-danger: var(--kiln-error);
+  --color-danger-hover: var(--kiln-on-error-container);       // #93000A
+  --color-on-danger: var(--kiln-on-error);
+  --color-danger-soft: var(--kiln-error-container);
+  --color-on-danger-soft: var(--kiln-on-error-container);
+
+  // Info: spec tertiary
+  --color-info: var(--kiln-tertiary);
+  --color-info-hover: #002f5c;                                // kit: darker step
+  --color-on-info: var(--kiln-on-tertiary);
+  --color-info-soft: #d6e3ff;                                 // kit: light tint
+  --color-on-info-soft: var(--kiln-tertiary);
+}
+
+// ---------- Dark colors ----------
+// Brand/status colors are light tints that read on dark surfaces, and each
+// on-{name} is a deep shade of that color so text on solid fills keeps contrast.
+@mixin dark-colors {
+  color-scheme: dark;
+  @include kiln-palette($kiln-dark);
+
+  // Roles
+  --color-bg: var(--kiln-surface);
+  --color-surface: var(--kiln-surface-container-low);
+  --color-surface-tonal: var(--kiln-surface-container);
+  --color-surface-hover: var(--kiln-surface-container-high);
+  --color-surface-inverse: var(--kiln-inverse-surface);
+  --color-text: var(--kiln-on-surface);
+  --color-text-muted: var(--kiln-on-surface-variant);
+  --color-text-inverse: var(--kiln-on-primary);
+  --color-text-on-inverse: var(--kiln-inverse-on-surface);
+  --color-border: var(--kiln-outline-variant);
+  --color-border-strong: var(--kiln-outline);
+  --color-focus: var(--kiln-primary);
+  --color-scrim: rgb(0 0 0 / 0.6);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 4px 12px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.5);
+
+  // Primary
+  --color-primary: var(--kiln-primary);                       // #FFB68E
+  --color-primary-hover: #ffcbae;                             // kit: lighter step
+  --color-on-primary: var(--kiln-on-primary);
+  --color-primary-soft: var(--kiln-primary-container);
+  --color-on-primary-soft: var(--kiln-on-primary-container);
+
+  // Secondary
+  --color-secondary: var(--kiln-secondary);
+  --color-secondary-hover: #c2ed8d;                           // kit: lighter step
+  --color-on-secondary: var(--kiln-on-secondary);
+  --color-secondary-soft: var(--kiln-secondary-container);
+  --color-on-secondary-soft: var(--kiln-on-secondary-container);
+
+  // Success
+  --color-success: #8dd7a0;
+  --color-success-hover: #a9f2bb;
+  --color-on-success: #003919;
+  --color-success-soft: #10522a;
+  --color-on-success-soft: #a9f2bb;
+
+  // Warning
+  --color-warning: #f5bd5c;
+  --color-warning-hover: #ffd798;
+  --color-on-warning: #3f2a00;
+  --color-warning-soft: #5c3d00;
+  --color-on-warning-soft: #ffdda0;
+
+  // Danger
+  --color-danger: var(--kiln-error);
+  --color-danger-hover: var(--kiln-on-error-container);       // #FFDAD6
+  --color-on-danger: var(--kiln-on-error);
+  --color-danger-soft: var(--kiln-error-container);
+  --color-on-danger-soft: var(--kiln-on-error-container);
+
+  // Info
+  --color-info: var(--kiln-tertiary);
+  --color-info-hover: #d6e3ff;
+  --color-on-info: var(--kiln-on-tertiary);
+  --color-info-soft: var(--kiln-tertiary-container);
+  --color-on-info-soft: #d6e3ff;
+}
+
+// ---------- Theme switch ----------
+:root {
+  @include light-colors;
+}
+
+:root.dark {
+  @include dark-colors;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    @include dark-colors;
+  }
+}
+
+// ---------- Theme-free tokens ----------
+// The type scale and breakpoints are Sass values in _settings.scss.
+:root {
+  // Fonts. Crimson Pro / Commissioner have no Thai glyphs: Noto Thai fills in.
+  --font-display: "Crimson Pro", "Noto Serif Thai", Georgia, serif;
+  --font-body: "Commissioner", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  @each $name, $style in $type-scale {
+    --type-#{$name}-family: var(--font-#{list.nth($style, 1)});
+    --type-#{$name}-size: #{list.nth($style, 2)};
+    --type-#{$name}-line: #{list.nth($style, 3)};
+    --type-#{$name}-weight: #{list.nth($style, 4)};
+    --type-#{$name}-tracking: #{list.nth($style, 5)};
+  }
+
+  // Control font sizes (buttons, inputs, badges by size modifier)
+  --font-xs: 0.75rem;   // 12
+  --font-sm: 0.875rem;  // 14
+  --font-md: 1rem;      // 16
+  --font-lg: 1.125rem;  // 18
+  --font-xl: 1.25rem;   // 20
+
+  // Spacing: 8px rhythm with 4px half-steps (mt-4 = --space-4 = 16px)
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  // Layout (mobile values; desktop values below)
+  --container-max: 1200px;
+  --gutter: var(--space-4);
+  --section: var(--space-12);
+  --page-margin: var(--space-4);
+
+  // Control heights: buttons and inputs line up at every size
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+  --control-xl: 56px;
+
+  // Radius: soft, hand-thrown ceramic corners
+  --radius-sm: 6px;
+  --radius: 10px;       // buttons, inputs
+  --radius-md: 12px;
+  --radius-lg: 16px;    // product cards
+  --radius-xl: 24px;
+  --radius-full: 9999px; // pills, badges
+
+  // Motion: tactile, unhurried, nothing bounces
+  --motion-state: 120ms ease-out;                        // hover, press, swatch
+  --motion-enter: 260ms cubic-bezier(0.2, 0, 0, 1);      // drawers, sheets
+  --motion-exit: 160ms cubic-bezier(0.3, 0, 1, 1);
+  --transition: var(--motion-state);                     // skill alias
+
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+}
+
+@media (min-width: $bp-md) {
+  :root {
+    --gutter: var(--space-6);
+    --page-margin: var(--space-6);
+  }
+}
+
+// Motion off for people who ask for it. Every transition reads these tokens.
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-state: 0ms linear;
+    --motion-enter: 0ms linear;
+    --motion-exit: 0ms linear;
+  }
+}
+
+@media (max-width: ($bp-md - 0.02px)) {
+  :root {
+    @each $name, $values in $type-scale-mobile {
+      --type-#{$name}-size: #{list.nth($values, 1)};
+      --type-#{$name}-line: #{list.nth($values, 2)};
+      --type-#{$name}-tracking: #{list.nth($values, 3)};
+    }
+  }
+}

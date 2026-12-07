@@ -1,8 +1,24 @@
-<header>
-  <h1>Saffron Kiln Kit</h1>
-  <p>Showcase — component pages are added from Phase 1.</p>
+<header class="shell-header">
+  <div class="container shell-bar">
+    <a class="shell-brand" routerLink="/">Saffron Kiln <span class="shell-brand-kit">Kit</span></a>
+
+    <nav class="shell-nav" aria-label="Showcase sections">
+      @for (link of links; track link.path) {
+        <a class="shell-link" [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+      }
+    </nav>
+
+    <label class="shell-theme">
+      <span class="sr-only">Theme</span>
+      <select class="shell-select" [value]="theme.theme()" (change)="onThemeChange($event)">
+        @for (option of themeOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
 </header>
 
-<main>
+<main class="container section">
   <router-outlet />
 </main>

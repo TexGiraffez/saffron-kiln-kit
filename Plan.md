@@ -86,13 +86,14 @@ Brand / status colors — each gets `--color-{name}`, `--color-{name}-hover`,
 | Name | Light solid / on | Dark solid / on | Soft (light / dark) |
 |---|---|---|---|
 | `primary` | `#903F00` / `#FFFFFF`, hover `#6C2D00` | `#FFB68E` / `#542200`, hover lighter step* | surface-variant `#F9DDD0` / primary-container `#903F00` |
-| `secondary` | `#456818` / `#FFFFFF`, hover darker step* | `#AAD377` / `#1F3700` | `#C2ED8D`+`#496C1C` / `#315200`+`#9CC56A` |
-| `danger` | `#BA1A1A` / `#FFFFFF` | `#FFB4AB` / `#690005` | `#FFDAD6`+`#93000A` / `#93000A`+`#FFDAD6` |
-| `info` | `#00407C` / `#FFFFFF` | `#A7C8FF` / `#003061` | `#0457A5`+`#B3CFFF` (both) |
-| `success` | new green* | new green* | derived* |
-| `warning` | new amber* | new amber* | derived* |
+| `secondary` | `#456818` / `#FFFFFF`, hover `#34500F`* | `#AAD377` / `#1F3700`, hover `#C2ED8D`* | `#C2ED8D`+`#496C1C` / `#315200`+`#9CC56A` |
+| `danger` | `#BA1A1A` / `#FFFFFF`, hover `#93000A` | `#FFB4AB` / `#690005`, hover `#FFDAD6` | `#FFDAD6`+`#93000A` / `#93000A`+`#FFDAD6` |
+| `info` | `#00407C` / `#FFFFFF`, hover `#002F5C`* | `#A7C8FF` / `#003061`, hover `#D6E3FF`* | `#D6E3FF`*+`#00407C` / `#0457A5`+`#D6E3FF`* |
+| `success` | `#1E6B3A` / `#FFFFFF`, hover `#155229`* | `#8DD7A0` / `#003919`, hover `#A9F2BB`* | `#D3F0DA`+`#0F5128` / `#10522A`+`#A9F2BB`* |
+| `warning` | `#845A00` / `#FFFFFF`, hover `#654400`* | `#F5BD5C` / `#3F2A00`, hover `#FFD798`* | `#FFE2AD`+`#5C3D00` / `#5C3D00`+`#FFDDA0`* |
 
-\* = values not in the spec. Proposed in Phase 1 and must pass the contrast check (4.5:1 text, 3:1 UI) in both themes.
+Primary dark hover is `#FFCBAE`*. \* = values not in the spec (kit additions). All pass `npm run check:contrast` (116 pairs, 4.5:1 text, 3:1 UI) in both themes.
+Warning is a deep amber on purpose: it doubles as text color for outline/ghost buttons, which a bright yellow can't.
 
 > Extension to the skill: the skill's single `--color-text-inverse` can't work in dark mode here
 > (each dark solid needs its own dark "on" color), so `_buttons.scss` reads `--color-on-{name}`.
@@ -103,15 +104,17 @@ Brand / status colors — each gets `--color-{name}`, `--color-{name}-hover`,
 | Group | Tokens |
 |---|---|
 | Spacing (skill scale ⊇ spec) | `--space-0 … --space-12` (4, 8, 12, 16, 20, 24, 32, 40, 48 px) |
-| Layout | `--container-max: 1200px`, `--gutter: var(--space-6)`, `--section: var(--space-12)`, `--page-margin: 24px` (16px < 768px) |
+| Layout | `--container-max: 1200px`, `--gutter` 16px / 24px (≥768px), `--section: var(--space-12)`, `--page-margin` 16px / 24px (≥768px) |
 | Radius | `--radius-sm: 6px`, `--radius: 10px`, `--radius-md: 12px`, `--radius-lg: 16px`, `--radius-xl: 24px`, `--radius-full: 9999px` |
 | Font families | `--font-display: "Crimson Pro", "Noto Serif Thai", Georgia, serif` · `--font-body: "Commissioner", "Noto Sans Thai", system-ui, sans-serif` · `--font-mono: "Source Code Pro", ui-monospace, monospace` |
 | Control font sizes (skill) | `--font-xs 12px`, `--font-sm 14px`, `--font-md 16px`, `--font-lg 18px`, `--font-xl 20px` |
 | Type scale (spec) | `--type-{style}-size / -line / -weight / -tracking` for display-lg, headline-lg, headline-md, title-lg, title-md, body-lg, body-md, label-lg, label-sm, mono-md (+ mobile values for display-lg, headline-lg) |
-| Motion | `--motion-state: 120ms ease-out`, `--motion-enter: 260ms cubic-bezier(0.2,0,0,1)`, `--motion-exit: 160ms cubic-bezier(0.3,0,1,1)` |
+| Motion | `--motion-state: 120ms ease-out`, `--motion-enter: 260ms cubic-bezier(0.2,0,0,1)`, `--motion-exit: 160ms cubic-bezier(0.3,0,1,1)`; all 0ms under `prefers-reduced-motion` |
+| Shadow / focus | `--shadow`, `--shadow-lg` (per theme), `--border-width: 1px`, `--focus-width: 2px`, `--focus-offset: 2px` |
 | Control heights | `--control-sm 32px`, `--control-md 40px`, `--control-lg 48px`, `--control-xl 56px` |
 
-Breakpoints are SCSS variables (`$bp-md: 768px`, `$bp-lg: 1024px`) since CSS variables can't be used in media queries.
+Breakpoints (`$bp-md: 768px`, `$bp-lg: 1024px`) and the type scale map live in `_settings.scss` as Sass values, since CSS variables can't be used in media queries.
+Mobile type sizes are applied by redefining the `--type-*` tokens below `$bp-md`, so components never need their own media queries for type.
 
 ---
 
@@ -131,9 +134,12 @@ saffron-kiln-kit/                       (workspace)
       src/
         public-api.ts
         styles/
+          _settings.scss                Sass-only: breakpoints, type scale map (no CSS output)
+          _mixins.scss                  text-style(), media-up/down(), focus-ring, tabular (no CSS output)
           _tokens.scss
-          _base.scss                    reset, body, h1–h4 type scale, reduced motion
-          _layout.scss                  container, grid (12 col)
+          _base.scss                    reset, body, h1–h6 type scale, links, focus
+          _typography.scss              display, lead, eyebrow, price, price-was, sku
+          _layout.scss                  container, section, grid-12 + col-/col-md-/col-lg-
           _buttons.scss
           _badges.scss
           _cards.scss
@@ -142,7 +148,7 @@ saffron-kiln-kit/                       (workspace)
           _utilities.scss               ALWAYS last
           saffron-kiln.scss             entry: @use all partials in order
         lib/
-          theme/theme.service.ts
+          theme/theme.service.ts        (+ .spec.ts, zoneless)
           button/button.component.{ts,html}
           badge/badge.component.{ts,html}
           card/card.component.{ts,html}
@@ -151,7 +157,7 @@ saffron-kiln-kit/                       (workspace)
     showcase/                           (app — not published)
       src/index.html                    no-flash theme script
       src/styles.scss                   @use library styles
-      src/app/pages/                    tokens, typography, buttons, badges, cards, forms …
+      src/app/pages/                    colors, typography, foundations (Phase 1); buttons, badges, cards, forms …
 ```
 
 Consumer usage after publish:
@@ -169,7 +175,7 @@ import { ButtonComponent, ThemeService } from 'saffron-kiln-kit';
 
 ### Phase 0 — Workspace setup
 
-- [ ] Commit the current scaffold as a baseline (only with your OK).
+- [x] Commit the current scaffold as a baseline (`53bbe4b`). Remote `origin` added; first push failed on GitHub auth (see Section 7).
 - [x] Remove the placeholder `SaffronKilnKit` component (it uses inline `template`, which breaks the rules) and empty `public-api.ts`.
 - [x] Add `showcase` application (`ng g application showcase --style=scss --ssr=false --routing`). Welcome page replaced with a minimal shell; empty `app.scss` removed.
 - [x] Point `tsconfig.json` path `saffron-kiln-kit` at library source for live dev; add `stylePreprocessorOptions.includePaths` so showcase can `@use` library styles.
@@ -181,16 +187,16 @@ import { ButtonComponent, ThemeService } from 'saffron-kiln-kit';
 
 ### Phase 1 — Foundations
 
-- [ ] `_tokens.scss` with both layers, light + dark mixins, theme switch block (from skill template).
-- [ ] Propose `success` / `warning` / hover values; `scripts/check-contrast.mjs` passes for every text/background pair in both themes.
-- [ ] `_base.scss`: reset, `body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body) }`, h1→display-lg, h2→headline-lg, h3→headline-md, h4→title-lg (mobile sizes below `$bp-md`), `prefers-reduced-motion`.
-- [ ] Named text classes (not utilities): `price` (mono, `tabular-nums`, ฿), `sku`, `eyebrow`, `lead`.
-- [ ] `_layout.scss`: `container` (1200px, page margins), `grid-12` with 24px gutter, `section` spacing.
-- [ ] `_utilities.scss` from skill template (spacing numbers on the kit scale).
-- [ ] `ThemeService` from skill template + no-flash script in showcase `index.html`.
-- [ ] Showcase pages: color tokens (swatches, both themes), typography specimen (Thai + Latin), spacing/radius/motion.
+- [x] `_tokens.scss` with both layers, light + dark mixins, theme switch block (from skill template). Layer 1 generated from Sass maps.
+- [x] Propose `success` / `warning` / hover values; `scripts/check-contrast.mjs` passes for every text/background pair in both themes (116/116). `sass` added as an explicit devDependency for the script.
+- [x] `_base.scss`: reset, body on tokens, h1→display-lg, h2→headline-lg, h3→headline-md, h4→title-lg, h5/h6→title-md, links, `:focus-visible` ring. Mobile sizes + reduced motion handled in tokens.
+- [x] Named text classes (not utilities) in `_typography.scss`: `display`, `lead`, `eyebrow`, `price` (+ `sm`/`lg`), `price-was`, `sku`.
+- [x] `_layout.scss`: `container` (1200px, page margins), `section`, `grid-12` with `col-N` / `col-md-N` / `col-lg-N`.
+- [x] `_utilities.scss` from skill template, plus `sr-only`.
+- [x] `ThemeService` from skill template (exported from `saffron-kiln-kit`, 5 zoneless unit tests) + no-flash script and Google Fonts link in showcase `index.html`.
+- [x] Showcase shell (section nav + System/Light/Dark switch) and pages: Colors, Typography (Thai + Latin), Foundations (spacing, radius, elevation, motion, grid).
 
-**Done when:** token page looks correct in light, dark and OS-follow modes; contrast script passes.
+**Done when:** token page looks correct in light, dark and OS-follow modes; contrast script passes. ✅ Checked by headless-Chrome screenshots at 1280px (light, dark via OS) and 500px (mobile layout).
 
 ### Phase 2 — Core components (the four in the spec)
 
@@ -248,6 +254,8 @@ color/material `swatch`, `product-card` (composition of card + badge + price + b
 
 ---
 
-## 7. Next step
+## 7. Status & next step
 
-Confirm or change decisions **D1–D10**, then start **Phase 0**.
+- Phases 0–1 done. Phase 1 is not committed yet.
+- **GitHub push pending:** `git push -u origin main` to `https://github.com/TexGiraffez/saffron-kiln-kit.git` failed with "Invalid username or token" (a stale saved credential). Needs a fresh login on this machine.
+- Next: **Phase 2**, the core components (Button, Badge, Card, Input field).

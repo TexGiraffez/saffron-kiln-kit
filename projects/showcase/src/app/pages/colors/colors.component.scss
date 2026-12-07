@@ -1,0 +1,126 @@
+@use 'styles/settings' as *;
+@use 'styles/mixins' as *;
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.swatch {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
+
+.swatch-chip {
+  height: 88px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.swatch-ink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+}
+
+.swatch-ink-sample {
+  @include text-style(title-lg);
+  padding: var(--space-1) var(--space-3);
+  border: var(--focus-width) solid;
+  border-radius: var(--radius-sm);
+}
+
+.swatch-name {
+  @include text-style(label-sm);
+  font-family: var(--font-mono);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.swatch-use {
+  @include text-style(body-md);
+  color: var(--color-text-muted);
+}
+
+// ---------- Status rows ----------
+.status-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+
+  @include media-up($bp-md) {
+    grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+    align-items: center;
+  }
+}
+
+.status-label {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+
+  @include media-up($bp-md) {
+    grid-column: auto;
+  }
+}
+
+.status-chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  @include text-style(label-lg);
+
+  code {
+    @include text-style(label-sm);
+    font-family: var(--font-mono);
+    opacity: 0.85;
+  }
+}
+
+.status-text {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+}
+
+// ---------- Layer 1 palette ----------
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: var(--space-3);
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.palette-chip {
+  width: var(--control-sm);
+  height: var(--control-sm);
+  flex-shrink: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}

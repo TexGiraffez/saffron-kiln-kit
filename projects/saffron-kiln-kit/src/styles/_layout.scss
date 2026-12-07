@@ -1,0 +1,53 @@
+// Page layout: centered container, section rhythm and the spec's 12-column grid.
+//
+//   <main class="container">
+//     <section class="section">
+//       <div class="grid-12">
+//         <div class="col-md-6 col-lg-3">…</div>   full width on mobile,
+//         <div class="col-md-6 col-lg-3">…</div>   half on tablet, quarter on desktop
+//       </div>
+//     </section>
+//   </main>
+
+@use 'settings' as *;
+@use 'mixins' as *;
+
+// 1200px content width, page margins 16px (mobile) / 24px (tablet+).
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+// 48px section breaks so product photography can breathe.
+.section {
+  padding-block: var(--section);
+}
+
+// 12 columns, 16px / 24px gutters. Children are full width until given a col class.
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  @for $i from 1 through 12 {
+    > .col-#{$i} { grid-column: span $i; }
+  }
+
+  @include media-up($bp-md) {
+    @for $i from 1 through 12 {
+      > .col-md-#{$i} { grid-column: span $i; }
+    }
+  }
+
+  @include media-up($bp-lg) {
+    @for $i from 1 through 12 {
+      > .col-lg-#{$i} { grid-column: span $i; }
+    }
+  }
+}

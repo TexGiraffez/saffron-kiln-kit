@@ -8,7 +8,8 @@
     "watch:lib": "ng build saffron-kiln-kit --watch --configuration development",
     "build:showcase": "ng build showcase",
     "test:lib": "ng test saffron-kiln-kit",
-    "test:showcase": "ng test showcase"
+    "test:showcase": "ng test showcase",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "private": true,
   "dependencies": {
@@ -34,6 +35,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "ng-packagr": "^20.3.0",
+    "sass": "^1.90.0",
     "typescript": "~5.8.2"
   }
 }

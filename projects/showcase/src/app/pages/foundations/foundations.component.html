@@ -1,0 +1,104 @@
+<p class="eyebrow">Foundations</p>
+<h1>Space, shape, depth, motion</h1>
+<p class="lead">
+  An 8px rhythm, corners that echo hand-thrown ceramics, depth from tone rather than shadow,
+  and motion that never bounces.
+</p>
+
+<!-- Spacing -->
+<section class="section">
+  <h2>Spacing</h2>
+  <p>Utilities use the same numbers: <code>mt-4</code> = <code>--space-4</code> = 16px.</p>
+  <div class="space-list mt-6">
+    @for (s of spaces; track s.n) {
+      <div class="space-row">
+        <code class="token-name">{{ s.token }}</code>
+        <span class="token-meta">{{ s.px }}px</span>
+        <span class="space-bar" [style.width]="s.width"></span>
+        <span class="token-meta">{{ s.note }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Radius -->
+<section class="section">
+  <h2>Radius</h2>
+  <div class="tile-grid mt-6">
+    @for (r of radii; track r.token) {
+      <div class="tile">
+        <div class="radius-box" [style.border-radius]="r.value"></div>
+        <code class="token-name">{{ r.token }}</code>
+        <span class="token-meta">{{ r.px }} · {{ r.use }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Elevation -->
+<section class="section">
+  <h2>Elevation</h2>
+  <p>Cards separate through tonal surfaces and thin clay outlines. Shadows are for floating layers only.</p>
+  <div class="tile-grid mt-6">
+    <div class="tile">
+      <div class="depth-box depth-tonal">surface-tonal</div>
+      <span class="token-meta">Default product card</span>
+    </div>
+    <div class="tile">
+      <div class="depth-box depth-outline">surface + border</div>
+      <span class="token-meta">Interactive edge</span>
+    </div>
+    <div class="tile">
+      <div class="depth-box depth-shadow">--shadow</div>
+      <span class="token-meta">Raised: active pill, sticky bar</span>
+    </div>
+    <div class="tile">
+      <div class="depth-box depth-shadow-lg">--shadow-lg</div>
+      <span class="token-meta">Floating: drawer, modal, menu</span>
+    </div>
+  </div>
+</section>
+
+<!-- Motion -->
+<section class="section">
+  <h2>Motion</h2>
+  <p>Hover a row to play it. With reduced motion turned on in the OS, every duration becomes 0.</p>
+  <div class="motion-list mt-6">
+    @for (m of motions; track m.token) {
+      <div class="motion-row" tabindex="0">
+        <div class="motion-info">
+          <code class="token-name">{{ m.token }}</code>
+          <span class="token-meta">{{ m.spec }} · {{ m.use }}</span>
+        </div>
+        <div class="motion-track">
+          <span class="motion-dot" [style.transition]="m.value"></span>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Grid -->
+<section class="section">
+  <h2>Layout grid</h2>
+  <p>
+    <code>.container</code> caps content at 1200px with 16px / 24px page margins.
+    <code>.grid-12</code> has 12 columns; children are full width until given
+    <code>col-*</code>, <code>col-md-*</code> or <code>col-lg-*</code>.
+  </p>
+
+  <div class="grid-12 mt-6">
+    @for (c of columns; track c) {
+      <div class="col-1 grid-cell">{{ c }}</div>
+    }
+  </div>
+
+  <div class="grid-12 mt-4">
+    <div class="col-md-6 col-lg-3 grid-cell">col-md-6 col-lg-3</div>
+    <div class="col-md-6 col-lg-3 grid-cell">col-md-6 col-lg-3</div>
+    <div class="col-md-6 col-lg-3 grid-cell">col-md-6 col-lg-3</div>
+    <div class="col-md-6 col-lg-3 grid-cell">col-md-6 col-lg-3</div>
+    <div class="col-lg-8 grid-cell">col-lg-8</div>
+    <div class="col-lg-4 grid-cell">col-lg-4</div>
+  </div>
+</section>

@@ -4,13 +4,14 @@
 // Showcase:    @use 'styles/saffron-kiln';   (includePaths -> library src)
 //
 // Order matters: tokens first, utilities ALWAYS last.
-// Partials are added here as each phase lands:
-//
-// @use 'tokens';      // Phase 1: --kiln-* palette + --color-* roles, light/dark
-// @use 'base';        // Phase 1: reset, body, type scale
-// @use 'layout';      // Phase 1: container, 12-col grid
-// @use 'buttons';     // Phase 2
-// @use 'badges';      // Phase 2
-// @use 'cards';       // Phase 2
-// @use 'forms';       // Phase 2
-// @use 'utilities';   // Phase 1: ALWAYS last
+// _settings.scss and _mixins.scss output no CSS; partials @use them directly.
+
+@use 'tokens';      // --kiln-* palette + --color-* roles, light/dark, spacing, type, motion
+@use 'base';        // reset, body, headings, links, focus
+@use 'typography';  // display, lead, eyebrow, price, price-was, sku
+@use 'layout';      // container, section, grid-12
+// @use 'buttons';  // Phase 2
+// @use 'badges';   // Phase 2
+// @use 'cards';    // Phase 2
+// @use 'forms';    // Phase 2
+@use 'utilities';   // ALWAYS last
