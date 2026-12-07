@@ -1,0 +1,104 @@
+<p class="eyebrow">Components</p>
+<h1>Buttons</h1>
+<p class="lead">
+  <code>btn</code> is the control; one cosmetic class sets the look. Labels name the exact outcome:
+  ใส่ตะกร้า, ดูคอลเลกชัน, ชำระเงิน.
+</p>
+
+<!-- Variants -->
+<section class="section">
+  <h2>Colors &amp; fills</h2>
+  @for (f of fills; track f.fill) {
+    <span class="demo-label">{{ f.title }}</span>
+    <div class="demo">
+      @if (f.fill === 'solid') {
+        <ui-button>ดูรายละเอียด</ui-button>
+      }
+      @for (c of colors; track c.variant) {
+        <ui-button [variant]="c.variant" [fill]="f.fill">{{ c.label }}</ui-button>
+      }
+    </div>
+  }
+  <span class="demo-label">Link: btn-link</span>
+  <div class="demo">
+    <ui-button variant="link">วิธีเลือกขนาด</ui-button>
+    <ui-button variant="link" size="sm">นโยบายการคืนสินค้า</ui-button>
+  </div>
+</section>
+
+<!-- Sizes -->
+<section class="section">
+  <h2>Sizes</h2>
+  <p>Heights line up with inputs: 32, 40, 48, 56px. Buttons use 10px corners, 12px from <code>lg</code> up.</p>
+  <div class="demo">
+    @for (s of sizes; track s.size) {
+      <ui-button variant="primary" [size]="s.size">{{ s.label }}</ui-button>
+    }
+  </div>
+  <div class="demo mt-3">
+    @for (s of sizes; track s.size) {
+      <ui-button variant="primary" fill="outline" [size]="s.size" iconOnly [ariaLabel]="s.searchLabel">
+        <ui-icon name="search" />
+      </ui-button>
+    }
+  </div>
+</section>
+
+<!-- Icons -->
+<section class="section">
+  <h2>With icons</h2>
+  <span class="demo-label">button-with-icon</span>
+  <div class="demo">
+    <ui-button variant="primary"><ui-icon name="bag" /> ใส่ตะกร้า</ui-button>
+    <ui-button variant="secondary" fill="outline"><ui-icon name="leaf" /> ผลิตอย่างยั่งยืน</ui-button>
+    <ui-button>ดูคอลเลกชัน <ui-icon name="arrow-right" /></ui-button>
+    <ui-button variant="primary" fill="ghost" size="sm"><ui-icon name="heart" /> บันทึกไว้</ui-button>
+  </div>
+
+  <span class="demo-label">button-icon (always give an ariaLabel)</span>
+  <div class="demo">
+    <ui-button iconOnly ariaLabel="ค้นหา"><ui-icon name="search" /></ui-button>
+    <ui-button variant="primary" fill="ghost" iconOnly ariaLabel="ถูกใจ"><ui-icon name="heart" /></ui-button>
+    <ui-button variant="danger" fill="ghost" iconOnly size="sm" ariaLabel="ลบ"><ui-icon name="close" /></ui-button>
+    <span class="badge-anchor">
+      <ui-button iconOnly ariaLabel="ตะกร้า" (click)="addToCart()"><ui-icon name="bag" /></ui-button>
+      <ui-badge variant="primary" size="sm" [count]="cartCount()" label="ชิ้นในตะกร้า" />
+    </span>
+    <span class="demo-note">← click the bag to add</span>
+  </div>
+</section>
+
+<!-- States -->
+<section class="section">
+  <h2>States</h2>
+  <div class="demo">
+    <ui-button variant="primary" disabled>สินค้าหมด</ui-button>
+    <ui-button variant="primary" fill="outline" disabled>ไม่พร้อมใช้งาน</ui-button>
+    <ui-button variant="primary" [loading]="paying()" (click)="pay()">
+      {{ paying() ? 'กำลังชำระเงิน' : 'ชำระเงิน (click me)' }}
+    </ui-button>
+  </div>
+
+  <span class="demo-label">block: full width</span>
+  <div class="demo column">
+    <ui-button variant="primary" size="lg" block><ui-icon name="bag" /> ใส่ตะกร้า · ฿1,290</ui-button>
+    <ui-button fill="outline" variant="secondary" block>ซื้อเป็นของขวัญ</ui-button>
+  </div>
+
+  <span class="demo-label">btn-group (plain classes) with active</span>
+  <div class="demo">
+    <div class="btn-group" role="group" aria-label="มุมมอง">
+      <button class="btn sm" type="button" [class.active]="view() === 'grid'" [attr.aria-pressed]="view() === 'grid'" (click)="view.set('grid')">ตาราง</button>
+      <button class="btn sm" type="button" [class.active]="view() === 'list'" [attr.aria-pressed]="view() === 'list'" (click)="view.set('list')">รายการ</button>
+    </div>
+  </div>
+</section>
+
+<!-- Usage -->
+<section class="section">
+  <h2>Usage</h2>
+  <span class="demo-label">Plain classes</span>
+  <pre class="demo-code">{{ classSample }}</pre>
+  <span class="demo-label">Angular component</span>
+  <pre class="demo-code">{{ componentSample }}</pre>
+</section>

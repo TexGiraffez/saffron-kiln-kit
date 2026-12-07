@@ -1,0 +1,106 @@
+<p class="eyebrow">Components</p>
+<h1>Input field</h1>
+<p class="lead">
+  Label, control, hint and error in one <code>form-group</code>. <code>ui-input</code> works with
+  reactive forms and <code>ngModel</code>, and turns red only after the field is touched.
+</p>
+
+<!-- Basics -->
+<section class="section">
+  <h2>Text field: input-field-text</h2>
+  <div class="demo column">
+    <div class="form-row">
+      <ui-input label="ชื่อผู้รับ" placeholder="เช่น มะลิ ใจดี" autocomplete="name" />
+      <ui-input label="อีเมล" type="email" placeholder="you@example.com" hint="เราจะส่งใบเสร็จไปที่อีเมลนี้" />
+    </div>
+    <div class="form-row">
+      <ui-input label="รหัสส่วนลด" placeholder="KILN10" error="รหัสนี้หมดอายุแล้ว" />
+      <ui-input label="ประเทศ" placeholder="ประเทศไทย" disabled hint="Disabled" />
+    </div>
+  </div>
+</section>
+
+<!-- Icons -->
+<section class="section">
+  <h2>With icons: input-field-icon</h2>
+  <div class="demo column">
+    <div class="form-row">
+      <ui-input label="ค้นหา" type="search" icon="search" placeholder="ค้นหาเซรามิก ผ้าลินิน…" />
+      <ui-input label="อีเมลรับข่าวสาร" type="email" icon="mail" placeholder="you@example.com" />
+      <ui-input label="บัญชีผู้ใช้" icon="user" iconEnd placeholder="Icon at the end" />
+    </div>
+  </div>
+</section>
+
+<!-- Sizes -->
+<section class="section">
+  <h2>Sizes</h2>
+  <p>Same heights as buttons, so a field and a button line up in a row.</p>
+  <div class="demo column">
+    @for (s of sizes; track s.size) {
+      <div class="flex items-end gap-3">
+        <ui-input class="flex-1" [label]="s.label" [size]="s.size" icon="search" placeholder="ค้นหา" />
+        <ui-button variant="primary" [size]="s.size">ค้นหา</ui-button>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Reactive form -->
+<section class="section">
+  <h2>In a form</h2>
+  <p>Submit the empty form to see validation. Errors appear only after a field is touched.</p>
+
+  <div class="grid-12 mt-6">
+    <form class="col-lg-7 demo column" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h3 class="m-0">ข้อมูลผู้รับ</h3>
+      <div class="form-row">
+        <ui-input label="ชื่อผู้รับ" formControlName="name" autocomplete="name" required [error]="nameError()" />
+        <ui-input
+          label="เบอร์โทร"
+          type="tel"
+          formControlName="phone"
+          autocomplete="tel"
+          placeholder="08x xxx xxxx"
+          hint="ไม่บังคับ"
+          [error]="phoneError()"
+        />
+      </div>
+      <ui-input
+        label="อีเมล"
+        type="email"
+        icon="mail"
+        formControlName="email"
+        autocomplete="email"
+        required
+        hint="เราจะส่งใบเสร็จไปที่อีเมลนี้"
+        [error]="emailError()"
+      />
+      <ui-input label="หมายเหตุถึงร้าน" formControlName="note" placeholder="ห่อเป็นของขวัญ" />
+
+      <div class="form-actions">
+        <ui-button variant="primary" type="submit" [loading]="submitting()">
+          ชำระเงิน <ui-icon name="arrow-right" />
+        </ui-button>
+        <ui-button variant="secondary" fill="ghost" (click)="reset()">ล้างข้อมูล</ui-button>
+        @if (submitted()) {
+          <span class="badge badge-soft-success"><span class="badge-dot"></span> ส่งข้อมูลแล้ว</span>
+        }
+      </div>
+    </form>
+
+    <div class="col-lg-5">
+      <span class="demo-label mt-0">Form value</span>
+      <pre class="demo-code m-0">{{ formValue() }}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- Usage -->
+<section class="section">
+  <h2>Usage</h2>
+  <span class="demo-label">Plain classes</span>
+  <pre class="demo-code">{{ classSample }}</pre>
+  <span class="demo-label">Angular component</span>
+  <pre class="demo-code">{{ componentSample }}</pre>
+</section>

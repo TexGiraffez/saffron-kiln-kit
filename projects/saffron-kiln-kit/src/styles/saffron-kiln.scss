@@ -10,8 +10,9 @@
 @use 'base';        // reset, body, headings, links, focus
 @use 'typography';  // display, lead, eyebrow, price, price-was, sku
 @use 'layout';      // container, section, grid-12
-// @use 'buttons';  // Phase 2
-// @use 'badges';   // Phase 2
-// @use 'cards';    // Phase 2
-// @use 'forms';    // Phase 2
+@use 'icons';       // ui-icon sizing
+@use 'buttons';     // btn, btn-{color}, btn-outline-*, btn-ghost-*, btn-link, btn-group
+@use 'badges';      // badge, badge-soft-*, count, badge-dot, badge-anchor
+@use 'cards';       // card, tonal/elevated/interactive, card-* parts, card-link
+@use 'forms';       // form-group, form-label, form-control, form-hint/error, input-group
 @use 'utilities';   // ALWAYS last

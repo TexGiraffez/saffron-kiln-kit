@@ -16,6 +16,10 @@ export class App {
     { path: '/colors', label: 'Colors' },
     { path: '/typography', label: 'Typography' },
     { path: '/foundations', label: 'Foundations' },
+    { path: '/buttons', label: 'Buttons' },
+    { path: '/badges', label: 'Badges' },
+    { path: '/cards', label: 'Cards' },
+    { path: '/forms', label: 'Input' },
   ];
 
   protected readonly themeOptions: { value: Theme; label: string }[] = [

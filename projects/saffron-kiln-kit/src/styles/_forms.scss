@@ -1,0 +1,218 @@
+// Forms: text fields (Phase 2). Checkbox, radio, switch, select, textarea land in Phase 3.
+//
+// .form-group     one field: label + control + hint/error
+// .form-label     label
+// .form-control   text input (sm / lg / xl, invalid, disabled)
+// .form-hint      helper text under the control
+// .form-error     validation message
+// .input-group    control with an icon: put .input-group-icon before (start) or after (end) it
+//
+//   <div class="form-group">
+//     <label class="form-label" for="email">อีเมล</label>
+//     <div class="input-group">
+//       <ui-icon class="input-group-icon" name="mail" />
+//       <input id="email" class="form-control" type="email" aria-describedby="email-hint" />
+//     </div>
+//     <small id="email-hint" class="form-hint">เราจะส่งใบเสร็จไปที่อีเมลนี้</small>
+//   </div>
+
+@use 'mixins' as *;
+
+ui-input {
+  display: block;
+}
+
+// ---------- Group ----------
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.form-label {
+  @include text-style(label-lg);
+  color: var(--color-text);
+}
+
+.form-hint,
+.form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  @include text-style(body-md);
+}
+
+.form-hint {
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  color: var(--color-danger);
+
+  > ui-icon {
+    margin-top: 0.1em;
+  }
+}
+
+// ---------- Control ----------
+.form-control {
+  --control-icon-space: calc(var(--space-3) + 1.25em + var(--space-2));
+
+  display: block;
+  width: 100%;
+  min-height: var(--control-md);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--font-md); // 16px: stops iOS zooming into the field
+  line-height: var(--type-body-lg-line);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius);
+  appearance: none;
+  transition:
+    border-color var(--motion-state),
+    background-color var(--motion-state);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  &:hover:not(:disabled, .disabled, :focus) {
+    border-color: var(--color-text-muted);
+  }
+
+  // Text fields show focus for mouse and keyboard alike.
+  &:focus {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: -1px;
+    border-color: var(--color-focus);
+  }
+
+  // ----- Sizes -----
+  &.sm {
+    min-height: var(--control-sm);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-sm);
+    line-height: var(--type-body-md-line);
+  }
+
+  &.lg {
+    min-height: var(--control-lg);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    --control-icon-space: calc(var(--space-4) + 1.25em + var(--space-2));
+  }
+
+  &.xl {
+    min-height: var(--control-xl);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-lg);
+    border-radius: var(--radius-md);
+    --control-icon-space: calc(var(--space-4) + 1.25em + var(--space-2));
+  }
+
+  // ----- States -----
+  &.invalid,
+  &[aria-invalid='true'] {
+    border-color: var(--color-danger);
+
+    &:focus {
+      outline-color: var(--color-danger);
+    }
+  }
+
+  &:disabled,
+  &.disabled {
+    color: var(--color-text-muted);
+    background: var(--color-surface-tonal);
+    border-color: var(--color-border);
+    cursor: not-allowed;
+  }
+
+  &[readonly] {
+    background: var(--color-surface-tonal);
+  }
+}
+
+// ---------- Icons inside the control ----------
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  > .form-control {
+    flex: 1;
+  }
+}
+
+.input-group-icon {
+  position: absolute;
+  left: var(--space-3);
+  z-index: 1;
+  color: var(--color-text-muted);
+  pointer-events: none;
+
+  // After the control = end icon
+  .form-control ~ & {
+    left: auto;
+    right: var(--space-3);
+  }
+
+  // A button as end icon (clear, show password) stays clickable.
+  &:is(button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1);
+    margin-right: calc(var(--space-1) * -1);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}
+
+.input-group-icon + .form-control {
+  padding-left: var(--control-icon-space);
+}
+
+.form-control:has(~ .input-group-icon) {
+  padding-right: var(--control-icon-space);
+}
+
+// Larger controls: icon sits further in
+.input-group:has(> .form-control.lg, > .form-control.xl) > .input-group-icon {
+  left: var(--space-4);
+}
+
+.input-group:has(> .form-control.lg, > .form-control.xl) > .form-control ~ .input-group-icon {
+  left: auto;
+  right: var(--space-4);
+}
+
+// ---------- Layout ----------
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-4);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,131 @@
+// Badges: small status labels, counts and dots. Always pill-shaped.
+//
+// .badge                 neutral label
+// .badge-{color}         solid        (badge-primary, badge-danger …)
+// .badge-soft-{color}    soft tint    (badge-soft-secondary for free shipping, sustainability)
+// .count                 numeric badge: mono, tabular, circle when one digit
+// .badge-dot             8px status dot (own color, or currentColor inside a badge)
+// .badge-anchor          wrapper that pins a badge to the corner of an icon/button
+// sm / lg                sizes
+//
+//   <span class="badge badge-soft-secondary">ส่งฟรี</span>
+//   <span class="badge badge-primary count">2</span>
+//   <span class="badge badge-soft-success"><span class="badge-dot"></span> มีสินค้า</span>
+//   <span class="badge-dot badge-danger" role="status" aria-label="มีการแจ้งเตือน"></span>
+
+@use 'mixins' as *;
+
+$badge-colors: (primary, secondary, success, warning, danger, info);
+
+ui-badge {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+// ---------- Control ----------
+.badge {
+  --badge-bg: var(--color-surface-hover);
+  --badge-text: var(--color-text);
+  --badge-height: 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--badge-height);
+  padding: 0 var(--space-2);
+  @include text-style(label-sm);
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: var(--radius-full);
+
+  &.sm {
+    --badge-height: 18px;
+    padding: 0 var(--space-1);
+    font-size: 0.6875rem; // 11px: smallest legible size, used for counts on icons
+    line-height: 1;
+  }
+
+  &.lg {
+    --badge-height: 28px;
+    padding: 0 var(--space-3);
+    font-size: var(--type-label-lg-size);
+    line-height: var(--type-label-lg-line);
+  }
+
+  // Numeric: cart counts, stock counts (spec: mono + tabular for numbers)
+  &.count {
+    min-width: var(--badge-height);
+    padding: 0 var(--space-1);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    @include tabular;
+  }
+
+  // A dot inside a badge takes the badge's text color.
+  > .badge-dot {
+    --badge-bg: currentColor;
+  }
+
+  > ui-icon {
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+
+// ---------- Dot ----------
+.badge-dot {
+  --badge-bg: var(--color-primary);
+
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--badge-bg);
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+
+  &.lg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+// ---------- Cosmetics ----------
+@each $c in $badge-colors {
+  .badge-#{$c} {
+    --badge-bg: var(--color-#{$c});
+    --badge-text: var(--color-on-#{$c});
+  }
+
+  .badge-soft-#{$c} {
+    --badge-bg: var(--color-#{$c}-soft);
+    --badge-text: var(--color-on-#{$c}-soft);
+  }
+}
+
+// ---------- Anchored on an icon or button ----------
+.badge-anchor {
+  position: relative;
+  display: inline-flex;
+
+  > .badge,
+  > .badge-dot,
+  > ui-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(35%, -35%);
+    pointer-events: none;
+  }
+
+  // Ring in the page color so the badge reads against the icon under it.
+  > .badge,
+  > .badge-dot,
+  > ui-badge > .badge,
+  > ui-badge > .badge-dot {
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+}

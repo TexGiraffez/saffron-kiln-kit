@@ -1,0 +1,12 @@
+<button
+  [attr.type]="type()"
+  [class]="classes()"
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading() || null"
+  [attr.aria-label]="ariaLabel() || null"
+>
+  @if (loading()) {
+    <span class="spinner" aria-hidden="true"></span>
+  }
+  <ng-content />
+</button>

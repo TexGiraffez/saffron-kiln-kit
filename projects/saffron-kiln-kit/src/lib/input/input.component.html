@@ -1,0 +1,41 @@
+<div class="form-group">
+  @if (label()) {
+    <label class="form-label" [for]="inputId()">{{ label() }}</label>
+  }
+
+  <div class="input-group">
+    @if (startIcon(); as iconName) {
+      <ui-icon class="input-group-icon" [name]="iconName" />
+    }
+
+    <input
+      [class]="controlClasses()"
+      [id]="inputId()"
+      [attr.type]="type()"
+      [attr.name]="name()"
+      [attr.placeholder]="placeholder() || null"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-invalid]="isInvalid() || null"
+      [attr.aria-describedby]="describedBy()"
+      [required]="required()"
+      [readOnly]="readonly()"
+      [disabled]="isDisabled()"
+      [value]="value()"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+    />
+
+    @if (endIcon(); as iconName) {
+      <ui-icon class="input-group-icon" [name]="iconName" />
+    }
+  </div>
+
+  @if (error()) {
+    <small class="form-error" [id]="errorId()">
+      <ui-icon name="alert" size="sm" />
+      <span>{{ error() }}</span>
+    </small>
+  } @else if (hint()) {
+    <small class="form-hint" [id]="hintId()">{{ hint() }}</small>
+  }
+</div>

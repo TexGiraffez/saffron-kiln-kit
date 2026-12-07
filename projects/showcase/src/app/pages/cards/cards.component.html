@@ -1,0 +1,132 @@
+<p class="eyebrow">Components</p>
+<h1>Cards</h1>
+<p class="lead">
+  Cards separate through warm tonal surfaces and thin clay outlines. Product cards use
+  16px corners and let photography breathe.
+</p>
+
+<!-- Product cards -->
+<section class="section">
+  <h2>Product card: card-interactive</h2>
+  <p>
+    The whole card is clickable through the title's <code>.card-link</code>; the heart and the
+    cart button stay separate targets. Hover a card to see it respond.
+  </p>
+  <div class="grid-12 mt-6">
+    @for (p of cards(); track p.id) {
+      <ui-card class="col-6 col-lg-3" variant="tonal" interactive>
+        <div class="card-media">
+          <img [src]="p.image" [alt]="p.name" />
+          @if (p.tag; as tag) {
+            <ui-badge class="card-badge" [variant]="tag.variant" tone="soft">{{ tag.label }}</ui-badge>
+          }
+          <ui-button
+            class="card-media-action"
+            iconOnly
+            size="sm"
+            [variant]="p.saveVariant"
+            [ariaLabel]="p.saveLabel"
+            (click)="toggleSaved(p.id)"
+          >
+            <ui-icon name="heart" />
+          </ui-button>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">
+            <a class="card-link" href="#" (click)="$event.preventDefault()">{{ p.name }}</a>
+          </h3>
+          <p class="card-subtitle">{{ p.material }}</p>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="price">{{ p.price }}</span>
+            @if (p.was) {
+              <s class="price-was">{{ p.was }}</s>
+            }
+          </div>
+        </div>
+        <div class="card-footer">
+          <ui-button variant="primary" size="sm" block><ui-icon name="bag" /> ใส่ตะกร้า</ui-button>
+        </div>
+      </ui-card>
+    }
+  </div>
+</section>
+
+<!-- Variants -->
+<section class="section">
+  <h2>Variants</h2>
+  <div class="grid-12 mt-6">
+    <ui-card class="col-md-4">
+      <div class="card-body">
+        <span class="eyebrow">Outlined</span>
+        <h3 class="card-title">การดูแลเซรามิก</h3>
+        <p class="card-subtitle">Hand-wash to keep the glaze bright. Default <code>card</code>.</p>
+      </div>
+    </ui-card>
+    <ui-card class="col-md-4" variant="tonal">
+      <div class="card-body">
+        <span class="eyebrow">Tonal</span>
+        <h3 class="card-title">สตูดิโอเชียงใหม่</h3>
+        <p class="card-subtitle">Rests on surface-tonal, no border. <code>card tonal</code>.</p>
+      </div>
+    </ui-card>
+    <ui-card class="col-md-4" variant="elevated">
+      <div class="card-body">
+        <span class="eyebrow">Elevated: card-elevated</span>
+        <h3 class="card-title">ส่งฟรีทั่วไทย</h3>
+        <p class="card-subtitle">A soft shadow for promos that float. <code>card elevated</code>.</p>
+      </div>
+    </ui-card>
+  </div>
+</section>
+
+<!-- Action card -->
+<section class="section">
+  <h2>Action card: card-action</h2>
+  <div class="grid-12 mt-6">
+    <ui-card class="col-md-6" variant="elevated" size="lg">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Workshop</span>
+          <h3 class="card-title mt-1">เวิร์กช็อปปั้นดินวันเสาร์</h3>
+        </div>
+        <ui-badge variant="warning" tone="soft" withDot>เหลือ 3 ที่</ui-badge>
+      </div>
+      <div class="card-body">
+        <p class="card-subtitle">
+          Three hours at the wheel with our potters. Clay, glazes and one firing included.
+          ปั้นแก้วของคุณเองแล้วรับกลับบ้านหลังเผา
+        </p>
+        <span class="price lg">฿2,400</span>
+      </div>
+      <div class="card-footer">
+        <span class="sku">WS-SAT-14</span>
+        <div class="card-actions">
+          <ui-button variant="primary" fill="ghost">รายละเอียด</ui-button>
+          <ui-button variant="primary">จองที่นั่ง</ui-button>
+        </div>
+      </div>
+    </ui-card>
+
+    <ui-card class="col-md-6" variant="tonal" size="lg">
+      <div class="card-media wide">
+        <img src="demo/linen.svg" alt="ผ้าลินินทอมือ" />
+      </div>
+      <div class="card-body">
+        <span class="eyebrow">Collection</span>
+        <h3 class="card-title">ผ้าลินินทอมือ</h3>
+        <p class="card-subtitle">Sun-bleached linen from weavers in Lamphun.</p>
+      </div>
+      <div class="card-footer">
+        <ui-badge variant="secondary" tone="soft"><ui-icon name="leaf" /> ผลิตอย่างยั่งยืน</ui-badge>
+        <ui-button variant="link">ดูคอลเลกชัน <ui-icon name="arrow-right" /></ui-button>
+      </div>
+    </ui-card>
+  </div>
+</section>
+
+<!-- Usage -->
+<section class="section">
+  <h2>Usage</h2>
+  <span class="demo-label">Plain classes</span>
+  <pre class="demo-code">{{ classSample }}</pre>
+</section>

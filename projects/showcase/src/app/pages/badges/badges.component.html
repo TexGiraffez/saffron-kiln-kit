@@ -1,0 +1,97 @@
+<p class="eyebrow">Components</p>
+<h1>Badges</h1>
+<p class="lead">
+  Small pill labels for status, offers and counts. Olive soft badges carry free-shipping
+  and sustainability tags; numbers use mono with aligned digits.
+</p>
+
+<!-- Colors -->
+<section class="section">
+  <h2>Colors &amp; tones</h2>
+  <span class="demo-label">Solid: badge-primary, badge-danger …</span>
+  <div class="demo">
+    <ui-badge>ค่าเริ่มต้น</ui-badge>
+    @for (c of colors; track c.variant) {
+      <ui-badge [variant]="c.variant">{{ c.label }}</ui-badge>
+    }
+  </div>
+  <span class="demo-label">Soft: badge-soft-secondary, badge-soft-success …</span>
+  <div class="demo">
+    @for (c of colors; track c.variant) {
+      <ui-badge [variant]="c.variant" tone="soft">{{ c.label }}</ui-badge>
+    }
+  </div>
+  <span class="demo-label">With icon</span>
+  <div class="demo">
+    <ui-badge variant="secondary" tone="soft"><ui-icon name="leaf" /> ผลิตอย่างยั่งยืน</ui-badge>
+    <ui-badge variant="secondary" tone="soft"><ui-icon name="check" /> ส่งฟรีเมื่อซื้อครบ ฿1,500</ui-badge>
+    <ui-badge variant="primary" tone="soft" size="lg"><ui-icon name="heart" /> ขายดี</ui-badge>
+  </div>
+</section>
+
+<!-- Sizes -->
+<section class="section">
+  <h2>Sizes</h2>
+  <div class="demo">
+    <ui-badge variant="primary" tone="soft" size="sm">Small</ui-badge>
+    <ui-badge variant="primary" tone="soft">Medium</ui-badge>
+    <ui-badge variant="primary" tone="soft" size="lg">Large</ui-badge>
+  </div>
+</section>
+
+<!-- Numeric -->
+<section class="section">
+  <h2>Numeric: badge-numeric</h2>
+  <p>Counts above <code>max</code> (99) show as <code>99+</code>. Give a <code>label</code> so screen readers hear what is counted.</p>
+  <div class="demo">
+    @for (n of counts; track n) {
+      <ui-badge variant="primary" [count]="n" label="ชิ้นในตะกร้า" />
+    }
+    @for (n of counts; track n) {
+      <ui-badge variant="danger" tone="soft" size="lg" [count]="n" label="ข้อความใหม่" />
+    }
+  </div>
+
+  <span class="demo-label">Pinned to an icon button: badge-anchor</span>
+  <div class="demo">
+    <span class="badge-anchor">
+      <ui-button iconOnly ariaLabel="ตะกร้า"><ui-icon name="bag" /></ui-button>
+      <ui-badge variant="primary" size="sm" [count]="2" label="ชิ้นในตะกร้า" />
+    </span>
+    <span class="badge-anchor">
+      <ui-button iconOnly fill="ghost" variant="primary" ariaLabel="รายการที่ถูกใจ"><ui-icon name="heart" /></ui-button>
+      <ui-badge variant="primary" size="sm" [count]="128" label="รายการที่ถูกใจ" />
+    </span>
+    <span class="badge-anchor">
+      <ui-button iconOnly ariaLabel="บัญชีของฉัน"><ui-icon name="user" /></ui-button>
+      <ui-badge variant="danger" dot label="มีการแจ้งเตือน" />
+    </span>
+  </div>
+</section>
+
+<!-- Dots -->
+<section class="section">
+  <h2>Dots: badge-dot</h2>
+  <span class="demo-label">Stock status with a leading dot</span>
+  <div class="demo">
+    @for (s of stock; track s.label) {
+      <ui-badge [variant]="s.variant" tone="soft" withDot>{{ s.label }}</ui-badge>
+    }
+  </div>
+  <span class="demo-label">Dot only (labelled)</span>
+  <div class="demo">
+    @for (c of colors; track c.variant) {
+      <ui-badge [variant]="c.variant" dot [label]="c.label" />
+    }
+    <ui-badge variant="danger" dot size="lg" label="ใหญ่" />
+  </div>
+</section>
+
+<!-- Usage -->
+<section class="section">
+  <h2>Usage</h2>
+  <span class="demo-label">Plain classes</span>
+  <pre class="demo-code">{{ classSample }}</pre>
+  <span class="demo-label">Angular component</span>
+  <pre class="demo-code">{{ componentSample }}</pre>
+</section>

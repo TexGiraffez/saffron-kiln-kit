@@ -1,0 +1,53 @@
+// Showcase-only demo frames (not part of the kit).
+// Loaded BEFORE the kit in styles.scss so the kit's utilities still win.
+@use 'styles/mixins' as *;
+
+// A bordered stage that shows components in a wrapping row.
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  &.column {
+    flex-direction: column;
+    flex-wrap: nowrap; // wrap + column makes Chrome over-reserve height for grids inside
+    align-items: stretch;
+  }
+
+  &.tonal {
+    background: var(--color-surface-tonal);
+    border-color: transparent;
+  }
+}
+
+// Small caption above a demo.
+.demo-label {
+  display: block;
+  margin: var(--space-6) 0 var(--space-2);
+  @include text-style(label-lg);
+  color: var(--color-text-muted);
+}
+
+// Copyable markup sample.
+.demo-code {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  background: var(--color-surface-tonal);
+  border-radius: var(--radius-md);
+  @include text-style(body-md);
+  font-family: var(--font-mono);
+  color: var(--color-text);
+  white-space: pre;
+}
+
+// Inline note next to a demo.
+.demo-note {
+  @include text-style(body-md);
+  color: var(--color-text-muted);
+}

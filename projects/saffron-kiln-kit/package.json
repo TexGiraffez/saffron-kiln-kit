@@ -4,7 +4,8 @@
   "description": "Saffron Kiln design system: Angular UI kit with plain SCSS tokens and light/dark themes.",
   "peerDependencies": {
     "@angular/common": "^20.3.0",
-    "@angular/core": "^20.3.0"
+    "@angular/core": "^20.3.0",
+    "@angular/forms": "^20.3.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

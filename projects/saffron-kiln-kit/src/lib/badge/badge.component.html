@@ -1,0 +1,17 @@
+@if (dot()) {
+  <span [class]="classes()" [attr.role]="label() ? 'img' : null" [attr.aria-label]="label() || null"></span>
+} @else {
+  <span [class]="classes()">
+    @if (withDot()) {
+      <span class="badge-dot" aria-hidden="true"></span>
+    }
+    @if (hasCount()) {
+      <span [attr.aria-hidden]="label() ? 'true' : null">{{ countText() }}</span>
+      @if (label()) {
+        <span class="sr-only">{{ label() }}</span>
+      }
+    } @else {
+      <ng-content />
+    }
+  </span>
+}

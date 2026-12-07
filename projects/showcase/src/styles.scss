@@ -1,3 +1,6 @@
-// Showcase global styles: the kit's stylesheet, imported from library source
-// (includePaths in angular.json points at projects/saffron-kiln-kit/src).
+// Showcase global styles.
+// Order matters: showcase demo frames first, then the kit (tokens … utilities LAST),
+// so utility classes like mt-0 still override demo styles.
+// The kit is imported from library source (includePaths -> projects/saffron-kiln-kit/src).
+@use 'demo';
 @use 'styles/saffron-kiln';

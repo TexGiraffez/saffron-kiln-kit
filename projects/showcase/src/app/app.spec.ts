@@ -20,6 +20,6 @@ describe('App', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.shell-brand')?.textContent).toContain('Saffron Kiln');
-    expect(el.querySelectorAll('.shell-link').length).toBe(3);
+    expect(el.querySelectorAll('.shell-link').length).toBe(7);
   });
 });

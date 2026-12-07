@@ -140,6 +140,7 @@ saffron-kiln-kit/                       (workspace)
           _base.scss                    reset, body, h1–h6 type scale, links, focus
           _typography.scss              display, lead, eyebrow, price, price-was, sku
           _layout.scss                  container, section, grid-12 + col-/col-md-/col-lg-
+          _icons.scss
           _buttons.scss
           _badges.scss
           _cards.scss
@@ -149,11 +150,12 @@ saffron-kiln-kit/                       (workspace)
           saffron-kiln.scss             entry: @use all partials in order
         lib/
           theme/theme.service.ts        (+ .spec.ts, zoneless)
+          icon/icons.ts, icon.component.{ts,html}
           button/button.component.{ts,html}
           badge/badge.component.{ts,html}
           card/card.component.{ts,html}
           input/input.component.{ts,html}       (ControlValueAccessor)
-          icon/…                                 (Phase 2+, inline SVG set)
+          (each with a zoneless .spec.ts)
     showcase/                           (app — not published)
       src/index.html                    no-flash theme script
       src/styles.scss                   @use library styles
@@ -213,6 +215,17 @@ Rules applied: buttons/inputs `--radius` (10–12px), cards `--radius-lg`, badge
 120ms state transitions; 1px `--color-border` only on interactive edges; visible `:focus-visible` ring;
 Thai labels in showcase (`ใส่ตะกร้า`, `ดูคอลเลกชัน`, `ชำระเงิน`).
 
+- [x] **Icon** `ui-icon` (added, needed by button-with-icon / input-field-icon): 15 line icons (search, bag, heart, user, mail, leaf, plus, minus, close, check, chevron-down/right, arrow-right, info, alert), `currentColor`, em-sized `sm`/`lg`, decorative unless `label` is set. `_icons.scss`.
+- [x] **Button** `_buttons.scss` + `ui-button`: 6 colors × solid/outline/ghost + link, `sm/lg/xl` on control heights, `icon` (square icon-only), `block` (host fills flex rows too), `loading` spinner + `aria-busy`, `btn-group` + `active`. Solids use `--color-on-{name}`.
+- [x] **Badge** `_badges.scss` + `ui-badge`: solid + soft tones, `sm/lg`, `count` (mono, tabular, `max` → `99+`, sr-only label), `badge-dot` (dot-only with label, or `withDot` leading), `badge-anchor` to pin on icon buttons.
+- [x] **Card** `_cards.scss` + `ui-card` (host is the card): outlined / `tonal` / `elevated`, `interactive`, `sm/lg` padding; parts `card-media` (4:5, `square`, `wide`), `card-badge`, `card-media-action`, `card-header/body/footer`, `card-title/subtitle`, `card-actions`, stretched `card-link` (inner controls stay clickable via a zero-specificity rule).
+- [x] **Input field** `_forms.scss` + `ui-input`: `form-group/label/control/hint/error`, `input-group` + `input-group-icon` (start or end, or a button), sizes matching buttons, `invalid`/disabled/readonly, `form-row`, `form-actions`. ControlValueAccessor via `NgControl` (no NG_VALUE_ACCESSOR) so it reads validity: invalid after touched, or when `error` / `invalid` is set; `aria-invalid` + `aria-describedby`.
+- [x] Library `peerDependencies` now include `@angular/forms`.
+- [x] Unit specs (zoneless): icon 3, button 5, badge 4, card 2, input 8 (reactive + ngModel) → library total 27/27.
+- [x] Showcase pages: Buttons, Badges, Cards (product grid with placeholder SVG products in `public/demo/`), Input field (incl. validated checkout form). Demo frame styles moved to `showcase/src/_demo.scss`, loaded before the kit so utilities still win.
+
+**Done when:** all four work in both themes, keyboard accessible, unit specs pass. ✅ Screenshot-checked in light and dark at 1280px.
+
 **Done when:** all four work in both themes, keyboard accessible, unit specs pass (class mapping, CVA with reactive forms + `ngModel`, invalid state).
 
 ### Phase 3 — Form controls
@@ -256,6 +269,6 @@ color/material `swatch`, `product-card` (composition of card + badge + price + b
 
 ## 7. Status & next step
 
-- Phases 0–1 done. Phase 1 is not committed yet.
+- Phases 0–2 done. Phase 0 (`53bbe4b`) and Phase 1 (`f84ec0e`) committed; Phase 2 not committed yet.
 - **GitHub push pending:** `git push -u origin main` to `https://github.com/TexGiraffez/saffron-kiln-kit.git` failed with "Invalid username or token" (a stale saved credential). Needs a fresh login on this machine.
-- Next: **Phase 2**, the core components (Button, Badge, Card, Input field).
+- Next: **Phase 3**, form controls (checkbox, radio, switch, select, textarea, quantity stepper).
