@@ -1,0 +1,16 @@
+// Saffron Kiln Kit: global stylesheet entry.
+//
+// Consumers:   @use 'saffron-kiln-kit/styles/saffron-kiln';
+// Showcase:    @use 'styles/saffron-kiln';   (includePaths -> library src)
+//
+// Order matters: tokens first, utilities ALWAYS last.
+// Partials are added here as each phase lands:
+//
+// @use 'tokens';      // Phase 1: --kiln-* palette + --color-* roles, light/dark
+// @use 'base';        // Phase 1: reset, body, type scale
+// @use 'layout';      // Phase 1: container, 12-col grid
+// @use 'buttons';     // Phase 2
+// @use 'badges';      // Phase 2
+// @use 'cards';       // Phase 2
+// @use 'forms';       // Phase 2
+// @use 'utilities';   // Phase 1: ALWAYS last
